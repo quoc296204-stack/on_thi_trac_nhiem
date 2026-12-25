@@ -56,14 +56,4 @@ D. Lựa chọn D
             language="text",
         )
 
-    with st.expander("📄 Xem ví dụ mẫu định dạng đề tiếng Anh có bài đọc", expanded=False):
-        st.code(
-            """III. Read the passage and choose the correct answer
-Intelligence pills
-Some scientists have predicted that healthy adults and children may one day take drugs...
-
-1. Only children will take pills to improve their intellectual performance.
-A. Right    B. Wrong    C. Doesn't say
-→ Đáp án: B""",
-            language="text",
-        )
+    st.info("📩 Nếu bạn gặp file PDF hoặc trường hợp nào bị lỗi tách câu hỏi/đáp án, hãy gửi mail cho mình qua: **quoc296206@gmail.com** để mình khắc phục nhé!")
