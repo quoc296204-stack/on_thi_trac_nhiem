@@ -15,13 +15,26 @@ def render_quiz_view(ready, deck_idx, shuffle, current_deck):
         st.caption(f"Đang làm: **{current_deck['title']}**")
 
     seed = st.session_state.seed
-    order = ready[:]
+    # Gom các câu cùng bài đọc thành một cụm liền nhau (giống đề thi thật)
+    blocks = []
+    for q in ready:
+        p = q.get("passage")
+        if p and blocks and blocks[-1][0].get("passage") == p:
+            blocks[-1].append(q)
+        else:
+            blocks.append([q])
     if shuffle:
-        random.Random(seed).shuffle(order)
+        random.Random(seed).shuffle(blocks)
+    order = [q for blk in blocks for q in blk]
 
     with st.form(f"quiz_{deck_idx}_{seed}"):
         picks = {}
+        last_passage = None
         for n, q in enumerate(order, 1):
+            passage = q.get("passage")
+            if passage and passage != last_passage:
+                st.info(f"📖 **Đoạn văn bài đọc:**\n\n{passage}")
+            last_passage = passage
             labels = [f"{k}. {v}" for k, v in q["options"].items()]
             choice = st.radio(
                 f"**Câu {n}** _({q['src']} - câu {q['num']})_\n\n{q['stem']}",

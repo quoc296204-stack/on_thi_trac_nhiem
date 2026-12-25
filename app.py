@@ -6,6 +6,7 @@ from config import MAX_QUESTIONS_PER_EXAM, PARSER_VERSION
 from core.decks import build_exam_decks, ensure_uids
 from core.parser import KEY_PAIR_RE, parse_files
 from core.progress import get_progress
+from ui.guide import render_pdf_guide
 from ui.hotkeys import bind_flashcard_hotkeys
 from views.answer_key import render_answer_key_view
 from views.flashcard import render_flashcard_view
@@ -22,9 +23,18 @@ with st.sidebar:
         accept_multiple_files=True,
     )
     shuffle = st.checkbox("Trộn thứ tự câu", value=True)
+    with st.expander("📘 Mẹo xử lý file PDF", expanded=False):
+        st.caption(
+            "• Dùng PDF có lớp text (copy được chữ).\n"
+            "• Câu hỏi: `Câu 1.` / `Question 1.` / `1.` + lựa chọn `A. B. C. D.`\n"
+            "• Đáp án: tô đỏ chữ cái, ghi `Đáp án: X`, hoặc bảng cuối file.\n"
+            "• Bài đọc tiếng Anh: đặt tiêu đề phần (`III. Read the passage...`) trước đoạn văn rồi mới tới câu `1., 2.`\n"
+            "• Nên tắt số trang (`Trang 1...`) khi xuất PDF từ Word."
+        )
 
 if not uploaded:
     st.info("Thả một hoặc nhiều file PDF đề thi vào thanh bên trái để bắt đầu.")
+    render_pdf_guide()
     st.stop()
 
 files_data = tuple((f.name, f.getvalue()) for f in uploaded)

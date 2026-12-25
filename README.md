@@ -93,3 +93,34 @@ Bạn có thể điều chỉnh các thông số mặc định trong `config.py`
 - Câu hỏi bắt đầu bằng các dạng phổ biến như: `Câu 1`, `Câu hỏi 1`, `Question 1`, `1.`, `1)`.
 - Các lựa chọn nằm bên dưới câu hỏi theo dạng `a. b. c. d.` hoặc `A. B. C. D.` (hoặc `a) b) c) d)`).
 - Đáp án đúng được tô đỏ ở ký tự lựa chọn, ghi rõ `Đáp án: X`, hoặc liệt kê trong bảng đáp án cuối file.
+
+---
+
+## 🛠️ Hướng dẫn tiền xử lý file PDF trước khi đưa vào app
+
+Để app tách câu hỏi, đáp án và bài đọc chính xác nhất (đặc biệt với đề tiếng Anh hoặc đề xuất từ Word/web), bạn nên kiểm tra nhanh các điểm sau trước khi tải file lên:
+
+### 1. Kiểm tra loại PDF (Text PDF vs. Scan ảnh)
+- Thử mở file PDF và **bôi đen copy thử một đoạn chữ**.
+- Nếu **không bôi đen được** (file dạng ảnh scan), bạn cần chạy **OCR** trước (bằng Adobe Acrobat, Google Drive, hoặc công cụ OCR trực tuyến) rồi lưu lại thành PDF có lớp văn bản.
+
+### 2. Chuẩn hóa định dạng câu hỏi & đáp án
+- **Đánh số câu rõ ràng:** Mỗi câu nên bắt đầu bằng `Câu 1.`, `Question 1.` hoặc `1.` ở đầu dòng.
+- **Lựa chọn `A. B. C. D.`:** Mỗi lựa chọn nên có dấu chấm hoặc ngoặc đơn (`A.`, `B.`, `C.`, `D.` hoặc `A)`, `B)`...), tránh dính sát vào chữ phía trước.
+- **Đánh dấu đáp án đúng (chọn 1 trong 3 cách):**
+  1. Tô màu **đỏ** trực tiếp vào chữ cái lựa chọn (ví dụ tô đỏ chữ `C.` trong Word trước khi xuất PDF).
+  2. Ghi đáp án ngay dưới mỗi câu theo mẫu `Đáp án: C` hoặc `Answer: C` (có thể có mũi tên `→ Đáp án: C`).
+  3. Đặt **bảng đáp án ở cuối file** với tiêu đề `Đáp án` và các cặp `1-B, 2-C, 3-A...` (hoặc `1. B`, `2. C`).
+
+### 3. Xử lý đề tiếng Anh có bài đọc (Reading / Cloze Test)
+- **Đặt tiêu đề phần rõ ràng phía trên đoạn văn**, ví dụ:
+  - `III. Read the passage and choose the correct answer`
+  - `IV. Read the text and circle the best answer`
+  - `Passage 1` hoặc `Reading comprehension`
+- **Thứ tự chuẩn:** Tiêu đề phần → Đoạn văn bài đọc → Các câu hỏi `1.`, `2.`, `3.`...
+  App sẽ tự động tách riêng đoạn văn bài đọc, không làm dính bài đọc vào đáp án câu trước đó, và hiển thị kèm đoạn văn cho từng câu hỏi tương ứng.
+- **Lưu ý với bài tự luận / điền từ không có A/B/C/D** (như *Write ONE word for each space*, *Complete the second sentence...*): vì app chỉ hỗ trợ trắc nghiệm có ít nhất 2 lựa chọn (`A.`, `B.`...), các phần tự luận này sẽ được tự động bỏ qua.
+
+### 4. Loại bỏ nhiễu header / footer (nếu có)
+- Nếu tự xuất PDF từ Word/Google Docs, nên **tắt số trang** (`Trang 1`, `Page 1`) và xóa watermark ở header/footer để tránh số trang xen vào giữa đoạn văn bài đọc.
+- Với file tải từ web (Moodle, Studocu...), app đã tự động lọc các nhãn phổ biến (`Đoạn văn câu hỏi`, `Chưa trả lời`, `Đạt điểm...`, watermark Studocu), nhưng nếu file có định dạng lạ bị lỗi tách, bạn có thể copy nội dung sang Word, dọn nhanh các dòng thừa rồi xuất lại PDF sạch.

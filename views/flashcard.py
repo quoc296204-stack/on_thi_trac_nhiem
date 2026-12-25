@@ -142,6 +142,9 @@ def render_flashcard_view(ready, deck_idx, shuffle, decks, all_ready):
     # Khung thẻ học chính
     with st.container(border=True):
         st.caption(f"{cur_q['src']} • Câu {cur_q['num']}")
+        if cur_q.get("passage"):
+            with st.expander("📖 Đoạn văn bài đọc", expanded=True):
+                st.markdown(cur_q["passage"])
         st.markdown(f"### {cur_q['stem']}")
 
         option_labels = [f"{k}. {v}" for k, v in cur_q["options"].items()]
